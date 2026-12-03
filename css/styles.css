@@ -244,8 +244,16 @@ aside svg { height: 4.5rem; }
     padding: calc(var(--spacing-s) * 1.5);
     padding-left: 0;
     text-decoration: none;
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     justify-content: flex-start;
+}
+
+#bookmarks ul:last-child {
+    align-items: flex-end;
+}
+
+#bookmarks ul:last-child a {
+    padding-right: 0;
 }
 
 #bookmarks a:focus,
@@ -287,7 +295,7 @@ aside svg { height: 4.5rem; }
 
     #bookmarks {
         flex-direction: row;
-        justify-content: flex-start;
+        justify-content: space-between;
         align-items: flex-start;
         column-gap: 2.5rem;
     }
