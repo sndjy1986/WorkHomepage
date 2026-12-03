@@ -50,7 +50,7 @@
     main {
       position: relative !important;
       background-color: rgba(0, 0, 0, 0.2);
-      backdrop-filter: blur(20px);
+      backdrop-filter: blur(var(--bg-blur, 20px));
       border-radius: 0px;
       height: 100vh;
       margin: 0px;
@@ -628,7 +628,7 @@
   <button id="blur-gear" title="Background settings" aria-label="Background settings">⚙️</button>
   <div id="blur-panel">
     <label>Background blur <span id="blur-value">20px</span></label>
-    <input type="range" id="blur-slider" min="0" max="40" step="1" value="20">
+    <input type="range" id="blur-slider" min="0" max="50" step="1" value="20">
   </div>
   <script>
     (function () {
