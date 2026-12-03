@@ -301,6 +301,19 @@
       width: 100%;
       accent-color: #66b3ff;
     }
+    #blur-panel input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #66b3ff;
+      cursor: pointer;
+    }
+    body.bold-text main {
+      font-weight: 700;
+    }
+    body.bold-text main input,
+    body.bold-text main button {
+      font-weight: 700;
+    }
   </style>
 </head>
 
@@ -629,6 +642,7 @@
   <div id="blur-panel">
     <label>Background blur <span id="blur-value">20px</span></label>
     <input type="range" id="blur-slider" min="0" max="50" step="1" value="20">
+    <label style="margin-top: 10px; margin-bottom: 0;"><span>Bold text</span><input type="checkbox" id="bold-toggle"></label>
   </div>
   <script>
     (function () {
@@ -636,6 +650,7 @@
       var panel = document.getElementById('blur-panel');
       var slider = document.getElementById('blur-slider');
       var value = document.getElementById('blur-value');
+      var boldToggle = document.getElementById('bold-toggle');
       if (!gear || !panel || !slider) return;
       function apply(v) {
         document.body.style.setProperty('--bg-blur', v + 'px');
@@ -657,6 +672,20 @@
       gear.addEventListener('click', function () {
         panel.classList.toggle('open');
       });
+      if (boldToggle) {
+        try {
+          if (localStorage.getItem('boldText') === '1') {
+            boldToggle.checked = true;
+            document.body.classList.add('bold-text');
+          }
+        } catch (e) {}
+        boldToggle.addEventListener('change', function () {
+          document.body.classList.toggle('bold-text', boldToggle.checked);
+          try {
+            localStorage.setItem('boldText', boldToggle.checked ? '1' : '0');
+          } catch (e) {}
+        });
+      }
     })();
   </script>
 
