@@ -29,8 +29,8 @@
       position: relative;
       min-height: 100svh;
       min-height: 100dvh;
-      padding-top: 50px; 
-      padding-bottom: 34px; /* makes room for net-bar */
+      padding-top: 0;
+      padding-bottom: 0;
       transition: padding-top 0.3s ease;
       background: none; 
     }
@@ -47,16 +47,12 @@
       z-index: -1;
     }
 
-    body.alert-active {
-      padding-top: 100px;
-    }
-
     main {
       position: relative !important;
       background-color: rgba(0, 0, 0, 0.2);
       backdrop-filter: blur(20px);
       border-radius: 0px;
-      height: calc(100vh - 50px - 0px);
+      height: 100vh;
       margin: 0px;
       overflow: hidden;
       display: flex;
@@ -128,56 +124,6 @@
       }
     }
 
-    #news-ticker {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 50px;
-      background: rgba(0, 0, 0, 0.4);
-      backdrop-filter: blur(15px);
-      -webkit-backdrop-filter: blur(15px);
-      color: #fff;
-      overflow: hidden;
-      z-index: 9999;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-      transition: top 0.3s ease;
-    }
-
-    body.alert-active #news-ticker {
-      top: 55px;
-    }
-
-    #news-content {
-      position: absolute;
-      white-space: nowrap;
-      line-height: 50px;
-      font-size: 16px;
-      font-weight: lighter;
-      -webkit-transform: translateZ(0);
-      backface-visibility: hidden;
-      animation-name: scroll-left;
-      animation-duration: 150s;
-      animation-timing-function: linear;
-      animation-iteration-count: infinite;
-      will-change: transform;
-    }
-
-    @keyframes scroll-left {
-      0% { transform: translateX(100vw); }
-      100% { transform: translateX(-100%); }
-    }
-
-    #news-content a {
-      color: #fff;
-      text-decoration: none;
-      margin-right: 80px;
-    }
-
-    #news-content a:hover {
-      text-decoration: underline;
-    }
-
     #search {
       display: flex;
       justify-content: center;
@@ -229,33 +175,10 @@
       border-color: #66b3ff;
     }
 
-    /* ===== NET BAR CSS (single source of truth) ===== */
-    #net-bar{
-      position:fixed;
-      bottom:0;
-      left:0;
-      right:0;
-      display:flex;
-      justify-content:space-around;
-      align-items:center;
-      padding:6px 6px;
-      background:rgba(0,0,0,.65);
-      color:#fff;
-      font:12px/1 monospace;
-      flex-wrap:wrap;
-      gap:6px;
-      z-index:9998
-    }
-    #net-bar div{white-space:nowrap}
-    #net-bar span{color:#0ff}
   </style>
 </head>
 
 <body>
-  <div id="news-ticker">
-    <div id="news-content">🦊 Loading RSS News Feed.......</div>
-  </div>
-
   <div id="weather-alert"></div>
 
   <main>
@@ -303,7 +226,6 @@
           <li><a href="https://www.google.com/maps/d/u/0/edit?mid=1sVuk-qPshgccqAlOzQvumzq7OdeVII8&usp=sharing"><img src="https://raw.githubusercontent.com/sndjy1986/WorkHomepage/refs/heads/main/icons/icons8-address-100.png" class="favicon" alt="Posts">Posts</a></li>
         </ul>
         <ul>
-          <li><a href="http://work.sndjy.us/leadform" target="_self"><img src="https://raw.githubusercontent.com/sndjy1986/_traichu/refs/heads/main/icons/filebrowser.png" class="favicon" alt="Mid-Shift Email">Mid-Shift Email</a></li>          
           <li><a href="https://learn.emergencydispatch.org/academy/my_learning/dashboard" target="_self"><img src="https://icons.duckduckgo.com/ip3/emergencydispatch.org.ico" class="favicon" alt="PRO-QA Class">PRO-QA Class</a></li>
           <li><a href="https://forms.microsoft.com/r/YcaLSLR43Y"><img src="https://raw.githubusercontent.com/sndjy1986/WorkHomepage/2be043653580663a0484a8ae2bdaf5bd276538d7/FILE.svg" class="favicon" alt="Daily Truck Form">Daily Truck Form</a></li>
           <li><a href="https://poweroutage.us/area/county/532"><img src="https://icons.duckduckgo.com/ip3/poweroutage.us.ico" class="favicon" alt="Power Outage">Power Outages</a></li> 
@@ -415,38 +337,6 @@
       section.style.transform = `scale(${scale})`;
     }
 
-    function loadNewsFeed() {
-      const newsContent = document.getElementById('news-content');
-      const cacheKey = 'foxNewsFeedCache';
-      const cacheDuration = 15 * 60 * 1000;
-
-      const cached = localStorage.getItem(cacheKey);
-      if (cached) {
-        const { html, timestamp } = JSON.parse(cached);
-        if (Date.now() - timestamp < cacheDuration) {
-          newsContent.innerHTML = html;
-          return;
-        }
-      }
-
-      fetch('https://moxie.foxnews.com/google-publisher/latest.xml')
-        .then(r => r.text())
-        .then(str => new DOMParser().parseFromString(str, "application/xml"))
-        .then(data => {
-          const items = data.querySelectorAll("item");
-          let html = '';
-          items.forEach(i => {
-            const t = i.querySelector("title").textContent;
-            const l = i.querySelector("link").textContent;
-            html += `<a href="${l}" target="_blank">🦊 ${t}</a>`;
-          });
-          if (!html) throw new Error('No items found');
-          newsContent.innerHTML = html;
-          localStorage.setItem(cacheKey, JSON.stringify({ html, timestamp: Date.now() }));
-        })
-        .catch(() => newsContent.innerHTML = '🦊 Unable to load news feed. Please check back later. 🦊');
-    }
-
     function loadWordOfTheDay() {
       const title = document.getElementById('word-title');
       const def = document.getElementById('word-definition');
@@ -504,121 +394,12 @@
     document.addEventListener('DOMContentLoaded', () => {
       setGreeting();
       setRandomBackground();
-      loadNewsFeed();
       loadWordOfTheDay();
       sizeSearchToNav();
       fitToViewport();
       showApiUsage();
       showGlobalApiUsage();
-      setInterval(loadNewsFeed, 900000);
     });
-  </script>
-
-  <!-- ===== NET BAR (single footer, at end of body) ===== -->
-  <footer id="net-bar">
-    <div>IP: <span id="nb-ip">…</span></div>
-    <div>Location: <span id="nb-loc">…</span></div>
-    <div>ASN: <span id="nb-asn">…</span></div>
-    <div>Download: <span id="nb-dl">…</span> Mbps</div>
-    <div>Jitter: <span id="nb-jit">…</span> ms</div>
-    <div>Ping: <span id="nb-ping">…</span> ms</div>
-    <div>Connection: <span id="nb-conn">…</span></div>
-  </footer>
-
-  <!-- ===== NET BAR SCRIPT (fixed + guarded + connection type) ===== -->
-  <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const $ = (id) => document.getElementById(id);
-    const required = [
-      'nb-ip','nb-loc','nb-asn',
-      'nb-dl','nb-jit','nb-ping','nb-conn'
-    ];
-    if (!required.every(id => $(id))) return;
-
-    const set = (id, val) => {
-      const el = $(id);
-      if (el) el.textContent = val;
-    };
-
-    function getConnectionType() {
-      const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-      if (!c) return 'UNKNOWN';
-      if (c.type) return c.type.toUpperCase();
-      if (c.effectiveType) return c.effectiveType.toUpperCase();
-      return 'UNKNOWN';
-    }
-
-    set('nb-conn', getConnectionType());
-
-    fetch('https://api.ipify.org?format=json')
-      .then(r => r.json())
-      .then(d => {
-        set('nb-ip', d.ip);
-        return fetch('https://ipapi.co/json/');
-      })
-      .then(r => r.json())
-      .then(g => {
-        set('nb-loc', (g.city && g.region) ? `${g.city}, ${g.region}` : '--');
-        set('nb-asn', g.asn || '--');
-      })
-      .catch(() => {
-        set('nb-ip','ERR');
-        set('nb-loc','ERR');
-        set('nb-asn','ERR');
-      });
-
-    (async () => {
-      set('nb-dl','…');
-      set('nb-jit','…');
-      set('nb-ping','…');
-
-      try {
-        const bytes = 10_000_000;
-
-        const t0 = performance.now();
-        await fetch(`https://speed.cloudflare.com/__down?bytes=${bytes}&t=${Date.now()}`, {
-          cache: 'no-store'
-        });
-        const downMs = performance.now() - t0;
-        const mbps = ((bytes * 8) / 1e6) / (downMs / 1000);
-        set('nb-dl', mbps.toFixed(0));
-
-        const pingOnce = async () => {
-          const start = performance.now();
-          await fetch(`https://speed.cloudflare.com/__down?bytes=0&t=${Date.now()}`, {
-            cache: 'no-store'
-          });
-          return performance.now() - start;
-        };
-
-        const pings = [];
-        for (let i = 0; i < 5; i++) {
-          pings.push(await pingOnce());
-        }
-
-        const avg = pings.reduce((a,b) => a + b, 0) / pings.length;
-        const jit = Math.sqrt(
-          pings.reduce((a,p) => a + Math.pow(p - avg, 2), 0) / pings.length
-        );
-
-        set('nb-ping', avg.toFixed(0));
-        set('nb-jit', jit.toFixed(0));
-      } catch {
-        set('nb-dl','ERR');
-        set('nb-jit','ERR');
-        set('nb-ping','ERR');
-      }
-    })();
-
-    setInterval(() => {
-      fetch('https://api.ipify.org?format=json', { cache: 'no-store' })
-        .then(r => r.json())
-        .then(d => set('nb-ip', d.ip))
-        .catch(() => set('nb-ip','ERR'));
-
-      set('nb-conn', getConnectionType());
-    }, 15000);
-  });
   </script>
 
   <!-- ===== POPUP RADIO PLAYER (hidden by default) ===== -->
