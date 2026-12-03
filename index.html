@@ -403,52 +403,168 @@
   <script>
     const WORKER_BASE_URL = "https://api.sndjy.us";
 
+    const QUIPS = {
+      morning: [
+        'Good morning. The chaos filed an early report.',
+        'Rise and shine. The county broke something already.',
+        'First call of the day is warming up.',
+        'Coffee: because the radio has no snooze button.',
+        'Another sunrise, another incident number.',
+        'Clock in. The nonsense kept your seat warm.',
+        'Morning. Hydrate before the headset does.',
+        'New shift, same circus, different clowns.',
+        'The early bird gets the 6 AM lift assist.',
+        'Sign on. Somebody already needs a hero.',
+        'Welcome back. Nothing caught fire. Yet.',
+        'Day shift: plenty of calls, weak coffee.',
+        'Strap in. Morning traffic brings morning trauma.',
+        'You slept? Adorable. Back to work.',
+        'The sun is up. So is the call volume.',
+        'Fresh headset, fresh hell.',
+        'Morning briefing: expect everything, trust nothing.',
+        'Another day of professional eavesdropping.',
+        'The county is awake and already judging you.',
+        'Game faces on. Let the games begin.'
+      ],
+      afternoon: [
+        'Afternoon. The weird calls clock in now.',
+        'Halfway there. The wheels are still on. Mostly.',
+        'Post-lunch drowsiness versus pre-dinner surge. Place bets.',
+        'The 2 PM slump called. It is bringing friends.',
+        'Still here. Still employed. Still caffeinated. Pick two.',
+        "Afternoon: when 'quick call' means 45 minutes.",
+        'The sun is high and so is the nonsense.',
+        'Lunch is a rumor. The radio is a fact.',
+        'Mid-shift report: morale questionable, headset functional.',
+        'Keep going. The night crew is still asleep.',
+        'Happy hour is for civilians.',
+        'The afternoon special: two calls, one truck.',
+        'Somewhere, a dispatcher is napping. Not here.',
+        'Push through. Quitting time is a theoretical concept.',
+        'Your chair has molded to your despair.',
+        'Afternoon dispatch: speed-running region-wide bingo.',
+        'The call stack is just a suggestion pile.',
+        'Stay frosty. The Karens come out at 3.',
+        'One foot forward. One call after the last.',
+        'Remember: you chose this. Allegedly.'
+      ],
+      evening: [
+        'Night shift: abnormal is the baseline.',
+        'The sun is down. The freak flag is up.',
+        "Darkness falls. So does everyone's judgment.",
+        'Welcome to the hours nobody brags about.',
+        'The county sleeps. You document its nightmares.',
+        'After midnight, every call is a group-chat story.',
+        'Vampires wish they had your schedule.',
+        'The owls have nothing on this headset.',
+        'Night ops: expect the unhinged, bill the confused.',
+        'Sleep is a rumor started by day shift.',
+        'The moon is out. So are the regulars.',
+        'Hold the line. Dawn is a rumor with a time attached.',
+        'Third shift: same emergencies, worse lighting.',
+        'The radio glows. The coffee flows. The night goes.',
+        'Every siren after 2 AM has a backstory.',
+        "You're not tired. You're tactically resting between calls.",
+        'The night is dark and full of lift assists.',
+        'Creatures of the night, your dispatcher awaits.',
+        'Relief is coming. Eventually. Theoretically.',
+        'End of watch approaches. Try to look alive.'
+      ]
+    };
+
+    const QUIP_SITUATIONS = [
+      "The radio crackles with someone else's emergency.",
+      'Another unit just went mysteriously quiet.',
+      'Dispatch bingo is one square from blackout.',
+      'The call queue grows. The coffee shrinks.',
+      'Somewhere a truck is lost with full confidence.',
+      "The CAD just made a sound you've never heard.",
+      'A caller is describing the wrong address with total certainty.',
+      'The night crew left you a mystery sticky note.',
+      'Your headset has achieved sentience. It judges.',
+      'Three units, one patient, zero parking.',
+      'The storm found the one dead zone in the county.',
+      'A frequent flyer just speed-dialed destiny.',
+      'The printer is jammed. The calls are not.',
+      'GPS says turn left. Reality disagrees.',
+      'The tones dropped mid-sip. Of course they did.',
+      'Somebody keyed up just to breathe.',
+      'The map shows a road that retired in 1987.',
+      "Your relief texted 'omw' 20 minutes ago.",
+      'The EMD flip cards have seen things.',
+      'A 911 call about the 911 wait time just came in.',
+      'The supervisor is doing rounds. Look competent.',
+      'Mutual aid just became mutual confusion.',
+      'The repeater picked today to have feelings.',
+      'A caller asked if this is the pizza place. Again.'
+    ];
+
+    const QUIP_KICKERS = [
+      "Coffee won't fix it, but it's a start.",
+      'Document everything. Trust nothing.',
+      'This is why the chair has lumbar support.',
+      'Add it to the incident report of life.',
+      'Somewhere, a trainer is using you as an example.',
+      'Stay hydrated. The paperwork multiplies.',
+      'Breathe in. Key up. Carry on.',
+      'Your poker face earns its keep today.',
+      'Log it, tag it, forget it by dinner.',
+      'The overtime writes itself.',
+      'Professionalism: because screaming is frowned upon.',
+      'This shift will make a great story. Later.',
+      'Keep the mic hot and the takes cold.',
+      'Nobody calls dispatch with good news. Ever.',
+      "You're doing great. The CAD disagrees.",
+      'Embrace the suck. Log the suck.',
+      'Another one for the retirement speech.',
+      'The headset stays on. So do you.',
+      'Chaos is just Tuesday with sirens.',
+      'Smile. The QA reviewer is listening.',
+      "That's going in the shift notes. All of it.",
+      'Sleep is temporary. Run numbers are forever.',
+      "Welcome to the show. You're the show.",
+      'At least the radio still likes you. Mostly.'
+    ];
+
+    function drawNoRepeat(period) {
+      const key = 'greetBag_' + period;
+      const pool = QUIPS[period];
+      let bag = null;
+      try {
+        bag = JSON.parse(localStorage.getItem(key) || 'null');
+      } catch (e) {
+        bag = null;
+      }
+      if (!Array.isArray(bag) || !bag.length || bag.some(function (i) {
+        return typeof i !== 'number' || i < 0 || i >= pool.length;
+      })) {
+        bag = pool.map(function (_, i) { return i; });
+        for (let i = bag.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = bag[i];
+          bag[i] = bag[j];
+          bag[j] = t;
+        }
+      }
+      const idx = bag.pop();
+      try {
+        localStorage.setItem(key, JSON.stringify(bag));
+      } catch (e) {}
+      return pool[idx];
+    }
+
     function setGreeting() {
       const greetingElement = document.getElementById('greeting');
       const currentHour = new Date().getHours();
+      const period = currentHour < 12 ? 'morning' : currentHour < 18 ? 'afternoon' : 'evening';
 
-      const morning = [
-        'Good morning. The chaos missed you.',
-        'Rise and shine. Someone already needs you.',
-        'Coffee first. Emergencies second.',
-        'Another day, another dollar. Another disaster.',
-        'You came back. Bold choice.',
-        'Clock in. The county is already falling apart.',
-        'Morning. Try not to need a nap before lunch.',
-        'Welcome back to the circus.',
-        'Sleep is for people without a radio.',
-        'New shift. Same beautiful mess.',
-        "Let's see what breaks today."
-      ];
-      const afternoon = [
-        'Halfway through. No refunds.',
-        "Is it 5 o'clock yet? No.",
-        'Surviving on caffeine and spite.',
-        'The afternoon slump is just despair with extra steps.',
-        'Keep smiling. The cameras can see you.',
-        'Lunch break? Never heard of her.',
-        'Afternoon: when the calls get weird.',
-        "You're doing great. Probably.",
-        'Only a few more hours of beautiful chaos.',
-        'Hydrate. The night crew judges.'
-      ];
-      const evening = [
-        'Night shift: where the real weirdos call.',
-        'The county never sleeps. Neither do you now.',
-        'Darkness falls. So does your will to live.',
-        'Hold the line. Coffee is on the way.',
-        'Every call after midnight is a story.',
-        "Sleep tight. Just kidding, you're working.",
-        'The radios never sleep. Neither does the drama.',
-        'Bring everyone home safe. Including yourself.',
-        'Night operations: expect the unhinged.',
-        'End the shift. Touch grass tomorrow.'
-      ];
-
-      let greeting = '';
-      if (currentHour < 12) greeting = morning[Math.floor(Math.random() * morning.length)];
-      else if (currentHour < 18) greeting = afternoon[Math.floor(Math.random() * afternoon.length)];
-      else greeting = evening[Math.floor(Math.random() * evening.length)];
+      let greeting;
+      if (Math.random() < 0.45) {
+        greeting = QUIP_SITUATIONS[Math.floor(Math.random() * QUIP_SITUATIONS.length)] + ' ' +
+          QUIP_KICKERS[Math.floor(Math.random() * QUIP_KICKERS.length)];
+      } else {
+        greeting = drawNoRepeat(period);
+      }
 
       greetingElement.textContent = greeting;
     }
