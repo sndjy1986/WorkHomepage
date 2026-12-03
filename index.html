@@ -4,8 +4,13 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.openweathermap.org">
+  <link rel="preconnect" href="https://api.weather.gov">
+  <link rel="preconnect" href="https://api.allorigins.win">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect x=%2230%22 y=%2210%22 width=%2240%22 height=%2280%22 fill=%22%23FF0000%22/><rect x=%2210%22 y=%2230%22 width=%2280%22 height=%2240%22 fill=%22%23FF0000%22/></svg>">
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
   <link rel="stylesheet" href="css/main.css">
   <title>Work Homepage</title>
 
@@ -15,7 +20,7 @@
     :root {
       --text-color: #f5f0f0;
       --link-color: #0066cc;
-      --bg-url: url('backgrounds/background.jpg');
+      --bg-url: none;
     }
 
     html, body {
@@ -39,7 +44,10 @@
       content: "";
       position: fixed;
       inset: 0;
-      background: var(--bg-url) center / cover no-repeat;
+      background-image: var(--bg-url);
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
       filter: blur(var(--bg-blur, 20px));
       transform: translateZ(0) scale(1.06);
       transform-origin: center;
@@ -76,7 +84,6 @@
       margin-bottom: -10px;
     }
 
-    #api-usage,
     #global-api-usage {
       font-size: 0.8rem;
       color: var(--text-color);
@@ -348,12 +355,12 @@
       <nav id="dock">
         <ul>
           <li><a href="https://shiftreport.sndjy.us/" title="EOS Form"target="_self"><img src="https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/paperless-starfruit.png" alt="Shift Report"></a></li>
-          <li><a href="https://vanguard.emsanyware.com/" title="Vanguard" target="_self"><img src="https://raw.githubusercontent.com/sndjy1986/WorkHomepage/refs/heads/main/icons/Icon-57%402x.png" alt="Vanguard"></a></li>
-          <li><a href="https://scheduling.esosuite.net/Default.aspx?DB=priorityambulance" title="ESO Suite" target="_self"><img src="https://raw.githubusercontent.com/sndjy1986/WorkHomepage/refs/heads/main/icons/eso.png" alt="ESO Suite"></a></li>
-          <li><a href="https://andersoncounty911_sc.transport.net/#/login" title="Med-Trans Helo" target="_self"><img src="https://raw.githubusercontent.com/sndjy1986/WorkHomepage/refs/heads/main/icons/EMS_Helo-removebg-preview.png" alt="Med-Trans Helo"></a></li>
+          <li><a href="https://vanguard.emsanyware.com/" title="Vanguard" target="_self"><img src="icons/Icon-57@2x.png" alt="Vanguard"></a></li>
+          <li><a href="https://scheduling.esosuite.net/Default.aspx?DB=priorityambulance" title="ESO Suite" target="_self"><img src="icons/eso.png" alt="ESO Suite"></a></li>
+          <li><a href="https://andersoncounty911_sc.transport.net/#/login" title="Med-Trans Helo" target="_self"><img src="icons/EMS_Helo-removebg-preview.png" alt="Med-Trans Helo"></a></li>
           <li><a href="https://dotcamera.sndjy.us/" title="2X2 DOT Camera" target="_self"><img src="https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/digikam.svg" alt="Camera's"></a></li>
           <li><a href="https://www.broadcastify.com/listen/feed/6053" title="Broadcastify Link" target="_self"><img src="https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/fcaptcha.png" alt="Camera's"></a></li>
-          <li><a href="https://distancechecker.sndjy.us" title="Map Distance" target="_self"><img src="https://raw.githubusercontent.com/sndjy1986/WorkHomepage/refs/heads/main/icons/icons8-map-pinpoint-100.png" alt="Map Distance"></a></li>
+          <li><a href="https://distancechecker.sndjy.us" title="Map Distance" target="_self"><img src="icons/icons8-map-pinpoint-100.png" alt="Map Distance"></a></li>
         </ul>
       </nav>
 
@@ -373,13 +380,13 @@
           <li><a href="https://docs.google.com/spreadsheets/d/1H6C59UoF_g1QHSutXQCqBUUhfW4r2rLoNaTe0ZRQYSw/edit?usp=sharing" target="_self"><img src="https://icons.duckduckgo.com/ip3/drive.google.com.ico" class="favicon" alt="Daily WorkSheet">Daily WorkSheet</a></li>
           <li><a href="https://drive.google.com/file/d/1PQ_E7-0QE3NzwPZz5S_bTVxRliJFIOTN/view?usp=sharing" target="_self"><img src="https://raw.githubusercontent.com/sndjy1986/_traichu/refs/heads/main/icons/Priority.png" class="favicon" alt="Coroner Schedule">Coroner Schedule</a></li>
           <li><a href="https://anmed.org/sites/default/files/2024-08/anmed-north-campus-map-v5.pdf" target="_self"><img src="https://icons.duckduckgo.com/ip3/anmed.org.ico" alt="North Campus Map">North Campus Map</a></li>
-          <li><a href="https://www.google.com/maps/d/u/0/edit?mid=1sVuk-qPshgccqAlOzQvumzq7OdeVII8&usp=sharing"><img src="https://raw.githubusercontent.com/sndjy1986/WorkHomepage/refs/heads/main/icons/icons8-address-100.png" class="favicon" alt="Posts">Posts</a></li>
+          <li><a href="https://www.google.com/maps/d/u/0/edit?mid=1sVuk-qPshgccqAlOzQvumzq7OdeVII8&usp=sharing"><img src="icons/icons8-address-100.png" class="favicon" alt="Posts">Posts</a></li>
         </ul>
         <ul>
           <li><a href="https://learn.emergencydispatch.org/academy/my_learning/dashboard" target="_self"><img src="https://icons.duckduckgo.com/ip3/emergencydispatch.org.ico" class="favicon" alt="PRO-QA Class">PRO-QA Class</a></li>
           <li><a href="https://forms.microsoft.com/r/YcaLSLR43Y"><img src="https://raw.githubusercontent.com/sndjy1986/WorkHomepage/2be043653580663a0484a8ae2bdaf5bd276538d7/FILE.svg" class="favicon" alt="Daily Truck Form">Daily Truck Form</a></li>
           <li><a href="https://www.paycomonline.net/v4/ee/web.php/app/login"><img src="https://icons.duckduckgo.com/ip3/paycomonline.net.ico" class="favicon" alt="Power Outage">Paycom Online</a></li> 
-          <li><a href="https://drive.google.com/file/d/1CdFma_A-xTt2KhbJY6yMS9o5PHF8pm9f/view?usp=drive_link"><img src="https://raw.githubusercontent.com/sndjy1986/WorkHomepage/refs/heads/main/icons/notepad.png" class="favicon" alt="Roster">QRV Roster</a></li> 
+          <li><a href="https://drive.google.com/file/d/1CdFma_A-xTt2KhbJY6yMS9o5PHF8pm9f/view?usp=drive_link"><img src="icons/notepad.png" class="favicon" alt="Roster">QRV Roster</a></li> 
         </ul>
       </section>
 
@@ -446,20 +453,6 @@
       greetingElement.textContent = greeting;
     }
 
-    function showApiUsage() {
-      const el = document.getElementById('api-usage');
-      if (!el) return;
-
-      let count = 0;
-      try {
-        count = Number(localStorage.getItem('googleApiCallCount') || '0');
-      } catch (e) {
-        console.warn('Cannot read API counter:', e);
-      }
-
-      el.textContent = `Google map requests (this browser): ${count}`;
-    }
-
     async function showGlobalApiUsage() {
       const el = document.getElementById('global-api-usage');
       if (!el) return;
@@ -481,7 +474,7 @@
 
     function setRandomBackground() {
       const backgrounds = [
-        'backgrounds/background.jpg', 'backgrounds/Background2.jpg', 'backgrounds/LIFEFLIGHT.png',
+        'backgrounds/background.jpg', 'backgrounds/Background2.jpg', 'backgrounds/LIFEFLIGHT.jpg',
         'backgrounds/background4.jpg', 'backgrounds/background5.jpg', 'backgrounds/xmas.jpg', 'backgrounds/PICTURE.jpg' , 'backgrounds/HELO.jpg',
         'backgrounds/NewRunway.jpg', 'backgrounds/NewRunway2.jpg',
         'backgrounds/MedshoreRain.jpg', 'backgrounds/MedshoreSunrise.jpg', 'backgrounds/MedshoreDay.jpg', 'backgrounds/MedshoreNight.jpg'
@@ -575,62 +568,8 @@
       loadWordOfTheDay();
       sizeSearchToNav();
       fitToViewport();
-      showApiUsage();
       showGlobalApiUsage();
     });
-  </script>
-
-  <!-- ===== POPUP RADIO PLAYER (hidden by default) ===== -->
-  <div id="playerBox" style="
-    display:none;
-    position:fixed;
-    top:20%;
-    left:50%;
-    transform:translateX(-50%);
-    background:#111;
-    padding:15px;
-    border-radius:8px;
-    z-index:10000;
-    box-shadow:0 10px 30px rgba(0,0,0,0.6);
-  ">
-    <span onclick="closePlayer()" style="
-      color:#fff;
-      float:right;
-      cursor:pointer;
-      font-size:18px;
-      margin-left:10px;
-    ">&times;</span>
-
-    <audio id="popupAudio" controls>
-      <source src="https://broadcastify.cdnstream1.com/38164" type="audio/mpeg">
-    </audio>
-  </div>
-
-  <script>
-    function openPlayer(e) {
-      if (e) e.preventDefault();
-      const box = document.getElementById("playerBox");
-      const audio = document.getElementById("popupAudio");
-      if (!box || !audio) return;
-
-      box.style.display = "block";
-
-      // Try to start playback when opened (works because click = user gesture)
-      const playPromise = audio.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => {});
-      }
-    }
-
-    function closePlayer() {
-      const box = document.getElementById("playerBox");
-      const audio = document.getElementById("popupAudio");
-      if (box) box.style.display = "none";
-      if (audio) {
-        audio.pause();
-        audio.currentTime = 0;
-      }
-    }
   </script>
 
   <!-- ===== XMAS LIGHTS (seasonal - remove after holidays) ===== -->
