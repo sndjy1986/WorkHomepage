@@ -402,6 +402,11 @@
       const navWidth = Math.ceil(navUl.getBoundingClientRect().width);
       const finalWidth = Math.min(navWidth, document.documentElement.clientWidth * 0.95);
       searchContainer.style.width = finalWidth + 'px';
+
+      // Keep the bookmarks block the same width so both columns
+      // start exactly at the search bar's left edge.
+      const bookmarks = document.getElementById('bookmarks');
+      if (bookmarks) bookmarks.style.width = finalWidth + 'px';
     }
 
     let __resizeTimer;
