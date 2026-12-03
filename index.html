@@ -200,6 +200,7 @@
       justify-content: space-around;
       align-items: flex-start;
       padding: 0 6px 10px;
+      border-top: 2px solid #0a3d1a;
       background: transparent;
       pointer-events: none;
     }
@@ -213,6 +214,19 @@
     }
     #xmas-lights .bulb:nth-child(odd) {
       margin-top: 13px;
+    }
+    #xmas-lights .bulb::before {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      width: 2px;
+      height: 5px;
+      margin-left: -1px;
+      background: #0a3d1a;
+    }
+    #xmas-lights .bulb:nth-child(odd)::before {
+      height: 13px;
     }
     #xmas-lights .b0 { background: #ff3b3b; box-shadow: 0 0 6px 2px #ff3b3b, 0 0 18px 7px rgba(255,45,45,.9); }
     #xmas-lights .b1 { background: #3bff6e; box-shadow: 0 0 6px 2px #3bff6e, 0 0 18px 7px rgba(45,255,94,.9); }
