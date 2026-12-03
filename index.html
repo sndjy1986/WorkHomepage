@@ -40,7 +40,7 @@
       position: fixed;
       inset: 0;
       background: var(--bg-url) center / cover no-repeat;
-      filter: blur(20px);
+      filter: blur(var(--bg-blur, 20px));
       transform: translateZ(0) scale(1.06);
       transform-origin: center;
       will-change: transform;
@@ -248,6 +248,59 @@
     @media (prefers-reduced-motion: reduce) {
       #xmas-lights .bulb { animation: none; }
     }
+
+    /* ===== BACKGROUND BLUR SETTINGS ===== */
+    #blur-gear {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 9991;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.2s ease;
+    }
+    #blur-gear:hover {
+      transform: scale(1.1) rotate(30deg);
+    }
+    #blur-panel {
+      position: fixed;
+      bottom: 68px;
+      right: 14px;
+      z-index: 9991;
+      background: rgba(0,0,0,0.75);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 14px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      width: 200px;
+    }
+    #blur-panel.open {
+      display: block;
+    }
+    #blur-panel label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    #blur-panel input[type="range"] {
+      width: 100%;
+      accent-color: #66b3ff;
+    }
   </style>
 </head>
 
@@ -403,7 +456,8 @@
     function setRandomBackground() {
       const backgrounds = [
         'background.jpg', 'Background2.jpg', 'LIFEFLIGHT.png',
-        'background4.jpg', 'background5.jpg', 'xmas.jpg', 'PICTURE.jpg' , 'HELO.jpg'
+        'background4.jpg', 'background5.jpg', 'xmas.jpg', 'PICTURE.jpg' , 'HELO.jpg',
+        'NewRunway.jpg', 'NewRunway2.jpg'
       ];
       const chosen = `url('${backgrounds[Math.floor(Math.random() * backgrounds.length)]}')`;
       document.documentElement.style.setProperty('--bg-url', chosen);
@@ -567,6 +621,42 @@
         bulb.style.animationDelay = (-Math.random() * 2).toFixed(2) + 's';
         strand.appendChild(bulb);
       }
+    })();
+  </script>
+
+  <!-- ===== BACKGROUND BLUR SETTINGS ===== -->
+  <button id="blur-gear" title="Background settings" aria-label="Background settings">⚙️</button>
+  <div id="blur-panel">
+    <label>Background blur <span id="blur-value">20px</span></label>
+    <input type="range" id="blur-slider" min="0" max="40" step="1" value="20">
+  </div>
+  <script>
+    (function () {
+      var gear = document.getElementById('blur-gear');
+      var panel = document.getElementById('blur-panel');
+      var slider = document.getElementById('blur-slider');
+      var value = document.getElementById('blur-value');
+      if (!gear || !panel || !slider) return;
+      function apply(v) {
+        document.body.style.setProperty('--bg-blur', v + 'px');
+        if (value) value.textContent = v + 'px';
+      }
+      try {
+        var saved = localStorage.getItem('bgBlur');
+        if (saved !== null) {
+          slider.value = saved;
+          apply(saved);
+        }
+      } catch (e) {}
+      slider.addEventListener('input', function () {
+        apply(slider.value);
+        try {
+          localStorage.setItem('bgBlur', slider.value);
+        } catch (e) {}
+      });
+      gear.addEventListener('click', function () {
+        panel.classList.toggle('open');
+      });
     })();
   </script>
 
