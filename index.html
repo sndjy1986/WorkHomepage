@@ -15,7 +15,7 @@
     :root {
       --text-color: #f5f0f0;
       --link-color: #0066cc;
-      --bg-url: url('background.jpg');
+      --bg-url: url('backgrounds/background.jpg');
     }
 
     html, body {
@@ -455,9 +455,9 @@
 
     function setRandomBackground() {
       const backgrounds = [
-        'background.jpg', 'Background2.jpg', 'LIFEFLIGHT.png',
-        'background4.jpg', 'background5.jpg', 'xmas.jpg', 'PICTURE.jpg' , 'HELO.jpg',
-        'NewRunway.jpg', 'NewRunway2.jpg'
+        'backgrounds/background.jpg', 'backgrounds/Background2.jpg', 'backgrounds/LIFEFLIGHT.png',
+        'backgrounds/background4.jpg', 'backgrounds/background5.jpg', 'backgrounds/xmas.jpg', 'backgrounds/PICTURE.jpg' , 'backgrounds/HELO.jpg',
+        'backgrounds/NewRunway.jpg', 'backgrounds/NewRunway2.jpg'
       ];
       const chosen = `url('${backgrounds[Math.floor(Math.random() * backgrounds.length)]}')`;
       document.documentElement.style.setProperty('--bg-url', chosen);
